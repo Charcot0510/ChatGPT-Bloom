@@ -254,24 +254,59 @@ let screen = NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) }
 panel.setFrame(screen.frame, display: false)
 panel.orderFrontRegardless()
 let start = CACurrentMediaTime()
-var launched = false
-var finished = CommandLine.arguments.contains("--preview")
+let previewOnly = CommandLine.arguments.contains("--preview")
+var finished = previewOnly
+let coveredAt = 1.15 / playbackRate
+
+func openChatGPT(background: Bool) {
+  let config = NSWorkspace.OpenConfiguration()
+  config.activates = !background
+  config.createsNewApplicationInstance = false
+  NSWorkspace.shared.openApplication(at: target, configuration: config) { running, error in
+    DispatchQueue.main.asyncAfter(deadline: .now() + max(0, coveredAt - (CACurrentMediaTime() - start))) {
+      if let error {
+        panel.orderOut(nil)
+        NSAlert(error: error).runModal()
+        app.terminate(nil)
+        return
+      }
+      if let running {
+        if running.isHidden { running.unhide() }
+        if !running.isActive {
+          if #available(macOS 14, *) { app.yieldActivation(to: running) }
+          running.activate(options: [])
+          DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            guard !running.isActive, !running.isTerminated else { return }
+            let reopen = Process()
+            reopen.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+            reopen.arguments = [target.path]
+            try? reopen.run()
+          }
+        }
+      }
+      finished = true
+    }
+  }
+}
+
+if !previewOnly {
+  // Cold starts load immediately. Reopen an existing window only behind opaque stars.
+  let alreadyRunning = NSWorkspace.shared.runningApplications.contains {
+    $0.bundleURL?.standardizedFileURL.path == target.standardizedFileURL.path
+  }
+  if alreadyRunning {
+    DispatchQueue.main.asyncAfter(deadline: .now() + coveredAt) {
+      openChatGPT(background: false)
+    }
+  } else {
+    openChatGPT(background: true)
+  }
+}
+
 let timer = Timer.scheduledTimer(withTimeInterval: 1 / 60, repeats: true) { timer in
   view.t = (CACurrentMediaTime() - start) * playbackRate
   panel.alphaValue = 1 - smooth((view.t - 10.83) / 0.67)
   view.needsDisplay = true
-  if view.t >= 10.80 && !launched && !finished {
-    launched = true
-    NSWorkspace.shared.openApplication(at: target, configuration: .init()) { _, error in
-      DispatchQueue.main.async {
-        if let error {
-          panel.orderOut(nil)
-          NSAlert(error: error).runModal()
-        }
-        finished = true
-      }
-    }
-  }
   if view.t >= duration {
     panel.orderOut(nil)
     if finished || view.t > 15 {

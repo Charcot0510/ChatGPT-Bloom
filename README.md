@@ -2,7 +2,7 @@
 
 A native macOS launcher that draws a six-petal constellation before opening ChatGPT.
 
-六颗星从屏幕各处出发，沿途吸收附近的星点。停在六瓣外缘后，它们向中心画出星链。星点合成实线，中央亮起，随后打开或唤起 ChatGPT。整段约 9.6 秒。
+六颗星从屏幕各处出发，沿途吸收附近的星点。停在六瓣外缘后，它们向中心画出星链。星点合成实线，中央亮起，画面淡出，露出 ChatGPT 窗口。启动器会立即在后台启动 ChatGPT。如果它已在运行，启动器会在屏幕变黑后唤起窗口。整段约 9.6 秒。
 
 ![六颗星由外向内绘制六瓣图案](Preview.gif)
 
