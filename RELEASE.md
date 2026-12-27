@@ -15,3 +15,5 @@
 **English** · Download the Universal ZIP above, unzip it, and drag ChatGPT Bloom.app to Applications. Requires macOS 14+ and a compatible ChatGPT.app installed separately. No compiler required. Ad-hoc signed, not notarized. The animation ends with a brief full-screen white fade.
 
 Independent project, unaffiliated with OpenAI.
+
+[查看动画预览](https://github.com/Charcot0510/ChatGPT-Bloom/blob/v1.0.0/Preview.gif)

@@ -9,7 +9,7 @@ permissions:
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     permissions:
       contents: write
     steps:
@@ -23,5 +23,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(plutil -extract CFBundleShortVersionString raw Info.plist)
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "Release v$version already exists."
+            exit 0
+          fi
           file="dist/ChatGPT-Bloom-$version-macOS-universal.zip"
           gh release create "v$version" "$file" "$file.sha256" --target "$GITHUB_SHA" --title "ChatGPT Bloom v$version" --notes-file RELEASE.md
