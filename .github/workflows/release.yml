@@ -1,0 +1,27 @@
+name: Publish macOS release
+on:
+  push:
+    branches: [main]
+    paths: [RELEASE.md]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package and verify both architectures
+        run: bash package.sh
+      - name: Publish versioned ZIP and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(plutil -extract CFBundleShortVersionString raw Info.plist)
+          file="dist/ChatGPT-Bloom-$version-macOS-universal.zip"
+          gh release create "v$version" "$file" "$file.sha256" --target "$GITHUB_SHA" --title "ChatGPT Bloom v$version" --notes-file RELEASE.md

@@ -6,7 +6,13 @@ A native macOS launcher that draws a six-petal constellation before opening Chat
 
 ![六颗星由外向内绘制六瓣图案](Preview.gif)
 
-## 安装
+## 直接安装
+
+**[下载 ChatGPT Bloom · macOS 通用版 ZIP](https://github.com/Charcot0510/ChatGPT-Bloom/releases/latest)**
+
+在 Release 页面选择以 `macOS-universal.zip` 结尾的文件。解压后把 ChatGPT Bloom.app 拖到“应用程序”，再拖入 Dock 即可。需要 macOS 14+ 和另行安装的兼容 ChatGPT 客户端。下载版使用独立星轨图标，未做 Developer ID 签名或公证。首次打开可能需要按 [Apple 说明](https://support.apple.com/zh-cn/102445) 确认。
+
+## 从源码安装（可选）
 
 需要 macOS、已安装的 ChatGPT 和带 Swift 编译器的 Xcode 或 Command Line Tools。首次安装开发工具可以运行 `xcode-select --install`。
 
@@ -37,6 +43,6 @@ bash build.sh
 
 ## 卸载
 
-将 Bloom 从 Dock 移除，再把 `~/Applications/ChatGPT Bloom.app` 移到废纸篓。启动器不修改 ChatGPT 应用包，也不设置后台常驻服务。
+将 Bloom 从 Dock 移除，再把安装目录中的 `ChatGPT Bloom.app` 移到废纸篓。启动器不修改 ChatGPT 应用包，也不设置后台常驻服务。
 
 This is an independent, unofficial project. It is not affiliated with or endorsed by OpenAI. ChatGPT and its logo belong to their respective owner.
