@@ -16,4 +16,4 @@
 
 Independent project, unaffiliated with OpenAI.
 
-[查看动画预览](https://github.com/Charcot0510/ChatGPT-Bloom/blob/v1.0.0/Preview.gif)
+[查看星链启动动画预览](https://github.com/Charcot0510/ChatGPT-Bloom/blob/v1.0.0/Preview.gif)

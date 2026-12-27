@@ -150,8 +150,10 @@ class Bloom: NSView {
           let side = (m + j) % 2 == 0 ? 1.0 : -1.0
           let angle = heading + side * (1.42 + 1.4 * a.y)
           let radius = 56 + 76 * a.z
-          let x = max(-w / (2 * s) + 6, min(w / (2 * s) - 6, anchor.x + radius * cos(angle)))
-          let y = max(-h / (2 * s) + 6, min(h / (2 * s) - 6, anchor.y + radius * sin(angle)))
+          let limitX: Double = Double(w) / (2.0 * Double(s)) - 6.0
+          let x: Double = max(-limitX, min(limitX, Double(anchor.x) + radius * cos(angle)))
+          let limitY: Double = Double(h) / (2.0 * Double(s)) - 6.0
+          let y: Double = max(-limitY, min(limitY, Double(anchor.y) + radius * sin(angle)))
           let start = CGPoint(x: x, y: y)
           let pull = smooth(age / 0.43)
           let lag = 0.39 * (1 - smooth((age - 0.43) / 0.46))
