@@ -1,0 +1,17 @@
+name: Build macOS launcher
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and compile
+        run: |
+          bash -n Install.command
+          plutil -lint Info.plist
+          bash build.sh
+          codesign --verify --strict "build/ChatGPT Bloom.app"
